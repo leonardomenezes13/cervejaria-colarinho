@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colarinho - Cervejaria Artesanal Premium | Compre Online</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- HEADER PREMIUM -->
+    <header class="header">
+        <div class="header-container">
+            <!-- Logo com destaque máximo -->
+            <div class="logo-section">
+                <div class="logo-badge">
+                    <span class="logo-text">🍺</span>
+                </div>
+                <div class="logo-info">
+                    <h1 class="logo-brand">COLARINHO</h1>
+                    <p class="logo-subtitle">Cervejaria Artesanal</p>
+                </div>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="search-container">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        placeholder="O que você está buscando?"
+                        class="search-input"
+                    >
+                </div>
+            </div>
+
+            <!-- Menu Direito -->
+            <div class="header-menu">
+                <button class="header-btn" id="cartToggle">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+                <button class="header-btn">
+                    <i class="fas fa-user"></i>
+                </button>
+                <button class="header-btn" id="whatsappBtn">
+                    <i class="fab fa-whatsapp"></i>
+                </button>
+            </div>
+        </div>
+        <div class="header-divider"></div>
+    </header>
+
+    <!-- CARRINHO SIDEBAR -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>Seu Carrinho</h2>
+            <button class="close-cart" id="closeCart">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <p class="empty-cart">Carrinho vazio</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <strong>Total:</strong>
+                <span id="cartTotal">R$ 0,00</span>
+            </div>
+            <button class="btn-checkout">Finalizar Compra</button>
+        </div>
+    </div>
+
+    <!-- OVERLAY DO CARRINHO -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2 class="hero-title">Cerveja Artesanal de Qualidade Premium</h2>
+            <p class="hero-subtitle">Sabor, tradição e perfeição em cada gole</p>
+            <button class="btn-primary hero-btn">Comprar Agora</button>
+        </div>
+        <div class="hero-background">
+            <div class="beer-glass"></div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO DE DESTAQUE -->
+    <section class="highlights">
+        <div class="highlight-card">
+            <i class="fas fa-medal"></i>
+            <h3>Premium Quality</h3>
+            <p>Cerveja artesanal com ingredientes selecionados</p>
+        </div>
+        <div class="highlight-card">
+            <i class="fas fa-truck"></i>
+            <h3>Entrega Rápida</h3>
+            <p>Frete rápido para todo o Brasil</p>
+        </div>
+        <div class="highlight-card">
+            <i class="fas fa-shield-alt"></i>
+            <h3>100% Seguro</h3>
+            <p>Compras seguras com garantia</p>
+        </div>
+    </section>
+
+    <!-- SEÇÃO DE PRODUTOS -->
+    <section class="products-section">
+        <div class="section-header">
+            <h2>Nossos Produtos</h2>
+            <p>Seleção exclusiva de cervejas artesanais</p>
+        </div>
+
+        <div class="products-grid" id="productsGrid">
+            <!-- Produtos carregados via JavaScript -->
+        </div>
+    </section>
+
+    <!-- SEÇÃO DE CONTATO -->
+    <section class="contact-section">
+        <div class="contact-content">
+            <h2>Faça Seu Pedido Agora</h2>
+            <p>Pedidos via WhatsApp com atendimento especial</p>
+            <a href="https://wa.me/5592993428629?text=Olá%20Colarinho!%20Gostaria%20de%20fazer%20um%20pedido." 
+               target="_blank" 
+               class="btn-whatsapp">
+                <i class="fab fa-whatsapp"></i> Pedidos via WhatsApp
+            </a>
+            <p class="contact-number">📱 (92) 99342-8629</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>🍺 COLARINHO</h3>
+                <p>Cervejaria Artesanal Premium</p>
+            </div>
+            <div class="footer-contact">
+                <h4>Contato</h4>
+                <p>Email: contato@colarinho.com.br</p>
+                <p>WhatsApp: (92) 99342-8629</p>
+            </div>
+            <div class="footer-links">
+                <h4>Links</h4>
+                <ul>
+                    <li><a href="#products">Produtos</a></li>
+                    <li><a href="#about">Sobre</a></li>
+                    <li><a href="#contact">Contato</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-divider"></div>
+        <p class="footer-copyright">&copy; 2026 Colarinho Cervejaria. Todos os direitos reservados.</p>
+    </footer>
+
+    <!-- Modal de Produto -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
