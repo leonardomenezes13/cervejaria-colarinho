@@ -156,11 +156,124 @@
         <p class="footer-copyright">&copy; 2026 Colarinho Cervejaria. Todos os direitos reservados.</p>
     </footer>
 
+<<<<<<< Updated upstream
     <!-- Modal de Produto -->
     <div class="modal" id="productModal">
         <div class="modal-content">
             <button class="modal-close">&times;</button>
             <div class="modal-body" id="modalBody"></div>
+=======
+    <div class="modal auth-modal" id="authModal">
+        <div class="modal-content auth-modal-content">
+            <button class="modal-close" id="closeAuthModal">&times;</button>
+            <div class="modal-body">
+                <div class="auth-header">
+                    <h2>Login / Cadastro</h2>
+                    <p>Preencha seus dados para continuar sua compra.</p>
+                </div>
+
+                <form id="authForm" class="auth-form">
+                    <div class="auth-grid">
+                        <label class="auth-field auth-field-full">
+                            <span>Nome completo</span>
+                            <input type="text" id="customerName" required placeholder="Seu nome completo">
+                        </label>
+
+                        <label class="auth-field">
+                            <span>Email</span>
+                            <input type="email" id="email" required placeholder="voce@email.com">
+                        </label>
+
+                        <label class="auth-field">
+                            <span>Número de WhatsApp</span>
+                            <input type="tel" id="customerWhatsapp" required placeholder="(92) 99999-9999" maxlength="15">
+                        </label>
+
+                        <label class="auth-field">
+                            <span>CPF</span>
+                            <input type="text" id="cpf" required placeholder="000.000.000-00" maxlength="14">
+                        </label>
+
+                        <div class="auth-field">
+                            <span>CEP</span>
+                            <div class="cep-group">
+                                <input type="text" id="cep" required placeholder="00000-000" maxlength="9">
+                                <button type="button" class="btn-cep" id="searchCepBtn">Buscar CEP</button>
+                            </div>
+                        </div>
+
+                        <label class="auth-field auth-field-full">
+                            <span>Endereço de entrega</span>
+                            <input type="text" id="street" required placeholder="Rua, avenida ou travessa">
+                        </label>
+
+                        <label class="auth-field">
+                            <span>Número</span>
+                            <input type="text" id="addressNumber" required placeholder="123">
+                        </label>
+
+                        <label class="auth-field">
+                            <span>Bairro</span>
+                            <input type="text" id="district" required placeholder="Seu bairro">
+                        </label>
+
+                        <label class="auth-field">
+                            <span>Cidade</span>
+                            <input type="text" id="city" required placeholder="Sua cidade">
+                        </label>
+
+                        <label class="auth-field">
+                            <span>Estado</span>
+                            <input type="text" id="state" required placeholder="UF" maxlength="2">
+                        </label>
+
+                        <label class="auth-field auth-field-full">
+                            <span>Complemento</span>
+                            <input type="text" id="complement" placeholder="Apartamento, referência ou ponto de apoio">
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn-primary auth-submit">CONTINUAR</button>
+                </form>
+            </div>
+>>>>>>> Stashed changes
+        </div>
+    </div>
+
+    <div class="modal summary-modal" id="summaryModal">
+        <div class="modal-content summary-modal-content">
+            <button class="modal-close" id="closeSummaryModal">&times;</button>
+            <div class="modal-body">
+                <div class="auth-header">
+                    <h2>Resumo do Pedido</h2>
+                    <p>Confira seus dados antes de enviar o pedido.</p>
+                </div>
+
+                <div class="summary-section">
+                    <h3>Cliente</h3>
+                    <div class="summary-card" id="summaryCustomer"></div>
+                </div>
+
+                <div class="summary-section">
+                    <h3>Entrega</h3>
+                    <div class="summary-card" id="summaryAddress"></div>
+                </div>
+
+                <div class="summary-section">
+                    <h3>Itens do pedido</h3>
+                    <div class="summary-items" id="summaryItems"></div>
+                </div>
+
+                <div class="summary-total">
+                    <span>Total do pedido</span>
+                    <strong id="summaryTotal">R$ 0,00</strong>
+                </div>
+
+                <div class="summary-actions">
+                    <button type="button" class="btn-secondary" id="editOrderButton">Editar dados</button>
+                    <button type="button" class="btn-primary" id="confirmOrderButton">Confirmar pedido</button>
+                </div>
+            </div>
         </div>
     </div>
 
