@@ -157,6 +157,11 @@
 
                 <form id="authForm" class="auth-form">
                     <div class="auth-grid">
+                        <label class="auth-field auth-field-full">
+                            <span>Nome completo</span>
+                            <input type="text" id="customerName" required placeholder="Seu nome completo">
+                        </label>
+
                         <label class="auth-field">
                             <span>Email</span>
                             <input type="email" id="email" required placeholder="voce@email.com">
@@ -213,6 +218,43 @@
 
                     <button type="submit" class="btn-primary auth-submit">CONTINUAR</button>
                 </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal summary-modal" id="summaryModal">
+        <div class="modal-content summary-modal-content">
+            <button class="modal-close" id="closeSummaryModal">&times;</button>
+            <div class="modal-body">
+                <div class="auth-header">
+                    <h2>Resumo do Pedido</h2>
+                    <p>Confira seus dados antes de enviar o pedido.</p>
+                </div>
+
+                <div class="summary-section">
+                    <h3>Cliente</h3>
+                    <div class="summary-card" id="summaryCustomer"></div>
+                </div>
+
+                <div class="summary-section">
+                    <h3>Entrega</h3>
+                    <div class="summary-card" id="summaryAddress"></div>
+                </div>
+
+                <div class="summary-section">
+                    <h3>Itens do pedido</h3>
+                    <div class="summary-items" id="summaryItems"></div>
+                </div>
+
+                <div class="summary-total">
+                    <span>Total do pedido</span>
+                    <strong id="summaryTotal">R$ 0,00</strong>
+                </div>
+
+                <div class="summary-actions">
+                    <button type="button" class="btn-secondary" id="editOrderButton">Editar dados</button>
+                    <button type="button" class="btn-primary" id="confirmOrderButton">Confirmar pedido</button>
+                </div>
             </div>
         </div>
     </div>

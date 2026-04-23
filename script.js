@@ -9,6 +9,7 @@ const products = [
 
 let cart = [];
 let filteredProducts = [...products];
+let pendingCheckout = false;
 
 const cartToggle = document.getElementById('cartToggle');
 const cartSidebar = document.getElementById('cartSidebar');
@@ -25,26 +26,45 @@ const authModal = document.getElementById('authModal');
 const closeAuthModalButton = document.getElementById('closeAuthModal');
 const authForm = document.getElementById('authForm');
 const checkoutButton = document.getElementById('checkoutButton');
+const summaryModal = document.getElementById('summaryModal');
+const closeSummaryModalButton = document.getElementById('closeSummaryModal');
+const editOrderButton = document.getElementById('editOrderButton');
+const confirmOrderButton = document.getElementById('confirmOrderButton');
 const searchCepBtn = document.getElementById('searchCepBtn');
 const heroButton = document.querySelector('.hero-btn');
+const customerNameInput = document.getElementById('customerName');
+const emailInput = document.getElementById('email');
 const customerWhatsappInput = document.getElementById('customerWhatsapp');
 const cpfInput = document.getElementById('cpf');
 const cepInput = document.getElementById('cep');
 const streetInput = document.getElementById('street');
+const addressNumberInput = document.getElementById('addressNumber');
 const districtInput = document.getElementById('district');
 const cityInput = document.getElementById('city');
 const stateInput = document.getElementById('state');
+const complementInput = document.getElementById('complement');
+const summaryCustomer = document.getElementById('summaryCustomer');
+const summaryAddress = document.getElementById('summaryAddress');
+const summaryItems = document.getElementById('summaryItems');
+const summaryTotal = document.getElementById('summaryTotal');
 
 cartToggle.addEventListener('click', openCart);
 closeCartButton.addEventListener('click', closeCart);
 cartOverlay.addEventListener('click', closeCart);
 searchInput.addEventListener('input', handleSearch);
 whatsappBtn.addEventListener('click', openWhatsapp);
-loginToggle.addEventListener('click', openAuthModal);
+loginToggle.addEventListener('click', () => {
+    pendingCheckout = false;
+    openAuthModal();
+});
 closeAuthModalButton.addEventListener('click', closeAuthModal);
 authModal.addEventListener('click', handleAuthOverlayClick);
 authForm.addEventListener('submit', handleAuthSubmit);
-checkoutButton.addEventListener('click', openAuthModal);
+checkoutButton.addEventListener('click', handleCheckout);
+closeSummaryModalButton.addEventListener('click', closeSummaryModal);
+summaryModal.addEventListener('click', handleSummaryOverlayClick);
+editOrderButton.addEventListener('click', handleEditOrder);
+confirmOrderButton.addEventListener('click', confirmOrder);
 searchCepBtn.addEventListener('click', searchCep);
 heroButton.addEventListener('click', () => {
     document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
@@ -72,7 +92,7 @@ function closeCart() {
     cartSidebar.classList.remove('active');
     cartOverlay.classList.remove('active');
 
-    if (!authModal.classList.contains('active')) {
+    if (!authModal.classList.contains('active') && !summaryModal.classList.contains('active')) {
         document.body.style.overflow = 'auto';
     }
 }
@@ -203,7 +223,7 @@ function openAuthModal() {
 function closeAuthModal() {
     authModal.classList.remove('active');
 
-    if (!cartSidebar.classList.contains('active')) {
+    if (!cartSidebar.classList.contains('active') && !summaryModal.classList.contains('active')) {
         document.body.style.overflow = 'auto';
     }
 }
@@ -212,6 +232,42 @@ function handleAuthOverlayClick(event) {
     if (event.target === authModal) {
         closeAuthModal();
     }
+}
+
+function openSummaryModal() {
+    renderOrderSummary();
+    summaryModal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeSummaryModal() {
+    summaryModal.classList.remove('active');
+
+    if (!cartSidebar.classList.contains('active') && !authModal.classList.contains('active')) {
+        document.body.style.overflow = 'auto';
+    }
+}
+
+function handleSummaryOverlayClick(event) {
+    if (event.target === summaryModal) {
+        closeSummaryModal();
+    }
+}
+
+function handleCheckout() {
+    if (cart.length === 0) {
+        showNotification('Seu carrinho esta vazio.');
+        return;
+    }
+
+    pendingCheckout = true;
+
+    if (hasCustomerData()) {
+        openSummaryModal();
+        return;
+    }
+
+    openAuthModal();
 }
 
 async function searchCep() {
@@ -254,8 +310,36 @@ function handleAuthSubmit(event) {
         return;
     }
 
-    showNotification('Cadastro preenchido com sucesso.');
+    saveCustomerData();
+    showNotification('Dados salvos com sucesso.');
     closeAuthModal();
+
+    if (pendingCheckout) {
+        openSummaryModal();
+    }
+}
+
+function handleEditOrder() {
+    closeSummaryModal();
+    openAuthModal();
+}
+
+function confirmOrder() {
+    if (cart.length === 0) {
+        closeSummaryModal();
+        showNotification('Seu carrinho esta vazio.');
+        return;
+    }
+
+    const orderMessage = buildWhatsappOrderMessage();
+    pendingCheckout = false;
+    window.open(`https://wa.me/5592994662077?text=${encodeURIComponent(orderMessage)}`, '_blank');
+
+    cart = [];
+    updateCart();
+    closeSummaryModal();
+    closeCart();
+    showNotification('Pedido confirmado. Voce sera redirecionado para o WhatsApp.');
 }
 
 function openWhatsapp() {
@@ -278,6 +362,132 @@ function showNotification(message) {
         notification.classList.remove('visible');
         setTimeout(() => notification.remove(), 300);
     }, 2800);
+}
+
+function getCustomerData() {
+    return {
+        name: customerNameInput.value.trim(),
+        email: emailInput.value.trim(),
+        whatsapp: customerWhatsappInput.value.trim(),
+        cpf: cpfInput.value.trim(),
+        cep: cepInput.value.trim(),
+        street: streetInput.value.trim(),
+        number: addressNumberInput.value.trim(),
+        district: districtInput.value.trim(),
+        city: cityInput.value.trim(),
+        state: stateInput.value.trim(),
+        complement: complementInput.value.trim()
+    };
+}
+
+function hasCustomerData() {
+    const customer = getCustomerData();
+
+    return [
+        customer.name,
+        customer.email,
+        customer.whatsapp,
+        customer.cpf,
+        customer.cep,
+        customer.street,
+        customer.number,
+        customer.district,
+        customer.city,
+        customer.state
+    ].every(Boolean);
+}
+
+function saveCustomerData() {
+    localStorage.setItem('colarinho-customer', JSON.stringify(getCustomerData()));
+}
+
+function loadCustomerData() {
+    const savedCustomerData = localStorage.getItem('colarinho-customer');
+
+    if (!savedCustomerData) {
+        return;
+    }
+
+    const customer = JSON.parse(savedCustomerData);
+    customerNameInput.value = customer.name || '';
+    emailInput.value = customer.email || '';
+    customerWhatsappInput.value = customer.whatsapp || '';
+    cpfInput.value = customer.cpf || '';
+    cepInput.value = customer.cep || '';
+    streetInput.value = customer.street || '';
+    addressNumberInput.value = customer.number || '';
+    districtInput.value = customer.district || '';
+    cityInput.value = customer.city || '';
+    stateInput.value = customer.state || '';
+    complementInput.value = customer.complement || '';
+}
+
+function renderOrderSummary() {
+    const customer = getCustomerData();
+    const fullAddress = [
+        `${customer.street}, ${customer.number}`,
+        customer.district,
+        `${customer.city} - ${customer.state}`,
+        `CEP ${customer.cep}`
+    ];
+
+    if (customer.complement) {
+        fullAddress.splice(1, 0, customer.complement);
+    }
+
+    summaryCustomer.innerHTML = `
+        <p><strong>${customer.name}</strong></p>
+        <p>${customer.email}</p>
+        <p>${customer.whatsapp}</p>
+        <p>CPF: ${customer.cpf}</p>
+    `;
+
+    summaryAddress.innerHTML = fullAddress
+        .filter(Boolean)
+        .map((line) => `<p>${line}</p>`)
+        .join('');
+
+    summaryItems.innerHTML = cart.map((item) => `
+        <div class="summary-line">
+            <span>${item.quantity}x ${item.name}</span>
+            <span>${formatPrice(item.price * item.quantity)}</span>
+        </div>
+    `).join('');
+
+    const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    summaryTotal.textContent = formatPrice(totalPrice);
+}
+
+function buildWhatsappOrderMessage() {
+    const customer = getCustomerData();
+    const items = cart.map((item) =>
+        `- ${item.quantity}x ${item.name} (${formatPrice(item.price * item.quantity)})`
+    ).join('\n');
+    const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    const addressLines = [
+        `${customer.street}, ${customer.number}`,
+        customer.complement ? `Complemento: ${customer.complement}` : '',
+        `${customer.district} - ${customer.city}/${customer.state}`,
+        `CEP: ${customer.cep}`
+    ].filter(Boolean).join('\n');
+
+    return [
+        'Ola Colarinho! Gostaria de confirmar meu pedido.',
+        '',
+        'Cliente:',
+        `${customer.name}`,
+        `Email: ${customer.email}`,
+        `WhatsApp: ${customer.whatsapp}`,
+        `CPF: ${customer.cpf}`,
+        '',
+        'Entrega:',
+        addressLines,
+        '',
+        'Itens:',
+        items,
+        '',
+        `Total: ${formatPrice(totalPrice)}`
+    ].join('\n');
 }
 
 function addScrollAnimations() {
@@ -303,6 +513,12 @@ function addScrollAnimations() {
         observer.observe(card);
     });
 }
+
+document.addEventListener('DOMContentLoaded', () => {
+    loadCart();
+    renderProducts();
+    loadCustomerData();
+});
 
 function formatPrice(price) {
     return `R$ ${price.toFixed(2).replace('.', ',')}`;
@@ -346,7 +562,10 @@ function loadCart() {
     updateCart();
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-    renderProducts();
-    loadCart();
+window.addEventListener('load', () => {
+    document.querySelectorAll('.highlight-card').forEach((card, index) => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(20px)';
+        card.style.animation = `slideInUp 0.6s ease-out ${index * 0.1}s forwards`;
+    });
 });
