@@ -75,14 +75,6 @@ const cartTotal = document.getElementById('cartTotal');
 const productsGrid = document.getElementById('productsGrid');
 const searchInput = document.getElementById('searchInput');
 const whatsappBtn = document.getElementById('whatsappBtn');
-<<<<<<< Updated upstream
-const productModal = document.getElementById('productModal');
-const modalBody = document.getElementById('modalBody');
-
-// ==========================================
-// EVENTOS
-// ==========================================
-=======
 const loginToggle = document.getElementById('loginToggle');
 const authModal = document.getElementById('authModal');
 const closeAuthModalButton = document.getElementById('closeAuthModal');
@@ -109,19 +101,16 @@ const summaryCustomer = document.getElementById('summaryCustomer');
 const summaryAddress = document.getElementById('summaryAddress');
 const summaryItems = document.getElementById('summaryItems');
 const summaryTotal = document.getElementById('summaryTotal');
->>>>>>> Stashed changes
+
+// ==========================================
+// EVENTOS
+// ==========================================
 
 cartToggle.addEventListener('click', openCart);
 closeCart.addEventListener('click', closeCartSidebar);
 cartOverlay.addEventListener('click', closeCartSidebar);
 searchInput.addEventListener('input', handleSearch);
 whatsappBtn.addEventListener('click', openWhatsapp);
-<<<<<<< Updated upstream
-
-// ==========================================
-// FUNÇÕES DE CARRINHO
-// ==========================================
-=======
 loginToggle.addEventListener('click', () => {
     pendingCheckout = false;
     openAuthModal();
@@ -150,7 +139,10 @@ cepInput.addEventListener('input', () => {
 stateInput.addEventListener('input', () => {
     stateInput.value = stateInput.value.replace(/[^a-z]/gi, '').slice(0, 2).toUpperCase();
 });
->>>>>>> Stashed changes
+
+// ==========================================
+// FUNÇÕES DE CARRINHO
+// ==========================================
 
 function openCart() {
     cartSidebar.classList.add('active');
@@ -161,14 +153,10 @@ function openCart() {
 function closeCartSidebar() {
     cartSidebar.classList.remove('active');
     cartOverlay.classList.remove('active');
-<<<<<<< Updated upstream
-    document.body.style.overflow = 'auto';
-=======
 
     if (!authModal.classList.contains('active') && !summaryModal.classList.contains('active')) {
         document.body.style.overflow = 'auto';
     }
->>>>>>> Stashed changes
 }
 
 function addToCart(productId) {
@@ -206,11 +194,9 @@ function updateQuantity(productId, change) {
 }
 
 function updateCart() {
-    // Atualizar contagem do carrinho
     const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
     cartCount.textContent = totalItems;
 
-    // Renderizar itens do carrinho
     if (cart.length === 0) {
         cartItemsContainer.innerHTML = '<p class="empty-cart">Carrinho vazio</p>';
     } else {
@@ -232,12 +218,10 @@ function updateCart() {
         `).join('');
     }
 
-    // Calcular e exibir total
     const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
     cartTotal.textContent = `R$ ${total.toFixed(2)}`;
 
-    // Salvar no localStorage
-    localStorage.setItem('cart', JSON.stringify(cart));
+    localStorage.setItem('colarinho-cart', JSON.stringify(cart));
 }
 
 // ==========================================
@@ -264,7 +248,6 @@ function renderProducts(productsToRender = products) {
         </div>
     `).join('');
 
-    // Adicionar event listeners aos botões de favorito
     document.querySelectorAll('.btn-favorite').forEach((btn, index) => {
         btn.addEventListener('click', (e) => {
             btn.classList.toggle('active');
@@ -296,9 +279,6 @@ function handleSearch(e) {
         );
     }
 
-    renderProducts(filteredProducts);
-
-    // Feedback visual
     if (filteredProducts.length === 0) {
         productsGrid.innerHTML = `
             <div style="grid-column: 1/-1; text-align: center; padding: 3rem;">
@@ -306,19 +286,15 @@ function handleSearch(e) {
                 <p style="color: #999; font-size: 1.1rem;">Nenhum produto encontrado para "${searchTerm}"</p>
             </div>
         `;
-<<<<<<< Updated upstream
-    }
-}
-
-// ==========================================
-// FUNÇÕES DE INTEGRAÇÃO EXTERNA
-// ==========================================
-=======
         return;
     }
 
     renderProducts(filteredProducts);
 }
+
+// ==========================================
+// FUNÇÕES DE AUTENTICAÇÃO E CHECKOUT
+// ==========================================
 
 function openAuthModal() {
     authModal.classList.add('active');
@@ -443,10 +419,13 @@ function confirmOrder() {
     cart = [];
     updateCart();
     closeSummaryModal();
-    closeCart();
+    closeCartSidebar();
     showNotification('Pedido confirmado. Voce sera redirecionado para o WhatsApp.');
 }
->>>>>>> Stashed changes
+
+// ==========================================
+// FUNÇÕES DE INTEGRAÇÃO EXTERNA
+// ==========================================
 
 function openWhatsapp() {
     const phone = '5592993428629';
@@ -482,11 +461,10 @@ function showNotification(message) {
     }, 3000);
 }
 
-<<<<<<< Updated upstream
 // ==========================================
-// SCROLL EFFECTS
+// FUNÇÕES DE DADOS DO CLIENTE
 // ==========================================
-=======
+
 function getCustomerData() {
     return {
         name: customerNameInput.value.trim(),
@@ -612,7 +590,10 @@ function buildWhatsappOrderMessage() {
         `Total: ${formatPrice(totalPrice)}`
     ].join('\n');
 }
->>>>>>> Stashed changes
+
+// ==========================================
+// SCROLL EFFECTS
+// ==========================================
 
 function addScrollAnimations() {
     const observerOptions = {
@@ -643,30 +624,10 @@ function addScrollAnimations() {
 // ==========================================
 
 document.addEventListener('DOMContentLoaded', () => {
-    // Carregar carrinho do localStorage
-    const savedCart = localStorage.getItem('cart');
-    if (savedCart) {
-        cart = JSON.parse(savedCart);
-        updateCart();
-    }
-
-    // Renderizar produtos
+    loadCart();
     renderProducts();
-
-    // Adicionar animações de scroll
+    loadCustomerData();
     addScrollAnimations();
-
-    // Fechar modal ao clicar no overlay
-    productModal.addEventListener('click', (e) => {
-        if (e.target === productModal) {
-            productModal.classList.remove('active');
-        }
-    });
-
-    // Evento do botão "Comprar Agora" no hero
-    document.querySelector('.hero-btn').addEventListener('click', () => {
-        document.getElementById('productsGrid').scrollIntoView({ behavior: 'smooth' });
-    });
 });
 
 // ==========================================
@@ -677,15 +638,6 @@ function formatPrice(price) {
     return `R$ ${price.toFixed(2).replace('.', ',')}`;
 }
 
-<<<<<<< Updated upstream
-// Animar entrada dos elementos na página
-window.addEventListener('load', () => {
-    document.querySelectorAll('.highlight-card').forEach((card, index) => {
-        card.style.opacity = '0';
-        card.style.transform = 'translateY(20px)';
-        card.style.animation = `slideInUp 0.6s ease-out ${index * 0.1}s forwards`;
-    });
-=======
 function formatWhatsapp(value) {
     const digits = value.replace(/\D/g, '').slice(0, 11);
 
@@ -724,9 +676,10 @@ function loadCart() {
     updateCart();
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-    renderProducts();
-    loadCart();
-    loadCustomerData();
->>>>>>> Stashed changes
+window.addEventListener('load', () => {
+    document.querySelectorAll('.highlight-card').forEach((card, index) => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(20px)';
+        card.style.animation = `slideInUp 0.6s ease-out ${index * 0.1}s forwards`;
+    });
 });
