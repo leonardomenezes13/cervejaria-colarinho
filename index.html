@@ -27,9 +27,9 @@
             <div class="search-container">
                 <div class="search-box">
                     <i class="fas fa-search"></i>
-                    <input 
-                        type="text" 
-                        id="searchInput" 
+                    <input
+                        type="text"
+                        id="searchInput"
                         placeholder="O que você está buscando?"
                         class="search-input"
                     >
@@ -42,7 +42,7 @@
                     <i class="fas fa-shopping-cart"></i>
                     <span class="cart-count" id="cartCount">0</span>
                 </button>
-                <button class="header-btn">
+                <button class="header-btn" id="loginToggle">
                     <i class="fas fa-user"></i>
                 </button>
                 <button class="header-btn" id="whatsappBtn">
@@ -67,7 +67,7 @@
                 <strong>Total:</strong>
                 <span id="cartTotal">R$ 0,00</span>
             </div>
-            <button class="btn-checkout">Finalizar Compra</button>
+            <button class="btn-checkout" id="checkoutButton">Finalizar Compra</button>
         </div>
     </div>
 
@@ -106,7 +106,7 @@
     </section>
 
     <!-- SEÇÃO DE PRODUTOS -->
-    <section class="products-section">
+    <section class="products-section" id="products">
         <div class="section-header">
             <h2>Nossos Produtos</h2>
             <p>Seleção exclusiva de cervejas artesanais</p>
@@ -122,8 +122,8 @@
         <div class="contact-content">
             <h2>Faça Seu Pedido Agora</h2>
             <p>Pedidos via WhatsApp com atendimento especial</p>
-            <a href="https://wa.me/5592993428629?text=Olá%20Colarinho!%20Gostaria%20de%20fazer%20um%20pedido." 
-               target="_blank" 
+            <a href="https://wa.me/5592993428629?text=Olá%20Colarinho!%20Gostaria%20de%20fazer%20um%20pedido."
+               target="_blank"
                class="btn-whatsapp">
                 <i class="fab fa-whatsapp"></i> Pedidos via WhatsApp
             </a>
@@ -156,13 +156,7 @@
         <p class="footer-copyright">&copy; 2026 Colarinho Cervejaria. Todos os direitos reservados.</p>
     </footer>
 
-<<<<<<< Updated upstream
-    <!-- Modal de Produto -->
-    <div class="modal" id="productModal">
-        <div class="modal-content">
-            <button class="modal-close">&times;</button>
-            <div class="modal-body" id="modalBody"></div>
-=======
+    <!-- Modal de Login / Cadastro -->
     <div class="modal auth-modal" id="authModal">
         <div class="modal-content auth-modal-content">
             <button class="modal-close" id="closeAuthModal">&times;</button>
@@ -236,7 +230,6 @@
                     <button type="submit" class="btn-primary auth-submit">CONTINUAR</button>
                 </form>
             </div>
->>>>>>> Stashed changes
         </div>
     </div>
 
