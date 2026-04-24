@@ -1,3 +1,5 @@
+import { formatPrice } from './format-price/formatPrice.js';
+
 const products = [
     {
         id: 1,
@@ -520,10 +522,6 @@ document.addEventListener('DOMContentLoaded', () => {
     loadCustomerData();
 });
 
-function formatPrice(price) {
-    return `R$ ${price.toFixed(2).replace('.', ',')}`;
-}
-
 function formatWhatsapp(value) {
     const digits = value.replace(/\D/g, '').slice(0, 11);
 
@@ -569,3 +567,7 @@ window.addEventListener('load', () => {
         card.style.animation = `slideInUp 0.6s ease-out ${index * 0.1}s forwards`;
     });
 });
+
+
+window.addToCart = addToCart;
+window.updateQuantity = updateQuantity;
