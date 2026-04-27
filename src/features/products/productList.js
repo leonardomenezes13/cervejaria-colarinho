@@ -15,15 +15,7 @@ export function initProductList() {
 function renderProducts(productsToRender = products) {
     elements.productsGrid.innerHTML = productsToRender.map((product) => `
         <div class="product-card">
-            <div class="product-image">
-                <div class="bottle-illustration" aria-hidden="true">
-                    <div class="bottle-cap"></div>
-                    <div class="bottle-neck"></div>
-                    <div class="bottle-body">
-                        <div class="bottle-label">PILSEN</div>
-                    </div>
-                </div>
-            </div>
+            ${renderProductImage(product)}
             <div class="product-info">
                 <h3 class="product-name">${product.name}</h3>
                 <p class="product-description">${product.description}</p>
@@ -38,6 +30,28 @@ function renderProducts(productsToRender = products) {
     `).join('');
 
     addScrollAnimations();
+}
+
+function renderProductImage(product) {
+    if (product.image) {
+        return `
+            <div class="product-image has-photo">
+                <img class="product-photo" src="${product.image}" alt="${product.name}">
+            </div>
+        `;
+    }
+
+    return `
+        <div class="product-image">
+            <div class="bottle-illustration" aria-hidden="true">
+                <div class="bottle-cap"></div>
+                <div class="bottle-neck"></div>
+                <div class="bottle-body">
+                    <div class="bottle-label">PILSEN</div>
+                </div>
+            </div>
+        </div>
+    `;
 }
 
 function handleSearch(event) {
